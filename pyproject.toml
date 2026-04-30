@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "waft"
+version = "0.1.0"
+description = "WAFT: Warping-Alone Field Transforms for Optical Flow"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [
+    { name = "Yihan Wang" },
+    { name = "Jia Deng" },
+]
+dependencies = [
+    "dinov3",
+    "einops",
+    "gradio==4.29.0",
+    "gradio_imageslider",
+    "h5py",
+    "matplotlib",
+    "numpy",
+    "opencv-python",
+    "scipy",
+    "tensorboard",
+    "timm",
+    "torch",
+    "torchvision",
+    "tqdm",
+    "wandb",
+]
+
+[project.urls]
+Paper = "https://arxiv.org/abs/2506.21526v2"
+Repository = "https://github.com/princeton-vl/WAFT"
+
+[tool.uv.sources]
+dinov3 = { git = "https://github.com/facebookresearch/dinov3.git", rev = "94a96ac83c2446f15f9bdcfae23cad3c6a9d4988" }
+
+[tool.setuptools.packages.find]
+include = ["waft*"]
+exclude = ["thirdparty*"]
+
+[tool.setuptools.package-data]
+"waft.config" = ["a1/**/*.json", "a2/**/*.json"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["thirdparty"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
+docstring-code-format = true
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP"]
+ignore = ["E501", "E741", "F401", "F403", "F405"]
